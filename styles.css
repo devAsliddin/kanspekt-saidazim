@@ -38,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -47,6 +48,7 @@ body {
   line-height: 1.65;
   display: flex;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* Sidebar */
@@ -368,6 +370,14 @@ body {
   padding: 14px 18px;
   margin: 14px 0;
   overflow-x: auto;
+  max-width: 100%;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
 }
 
 .callout {
@@ -429,7 +439,7 @@ th {
 pre {
   background: var(--code-bg);
   color: #e2e8f0;
-  padding: 16px;
+  padding: 42px 16px 16px;
   border-radius: 10px;
   overflow-x: auto;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
@@ -469,6 +479,7 @@ pre {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px;
+  min-width: 0;
 }
 
 .tool-card h4 {
@@ -505,6 +516,10 @@ pre {
   border-radius: 8px;
   border: 1px solid var(--border);
   font-size: 0.88rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 /* Quiz */
@@ -548,6 +563,31 @@ pre {
   background: rgba(248, 113, 113, 0.2);
   border-color: #f87171;
   color: #f87171;
+}
+
+.quiz-opt:disabled {
+  cursor: default;
+  opacity: 0.92;
+}
+
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 28px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
 }
 
 /* Responsive */
