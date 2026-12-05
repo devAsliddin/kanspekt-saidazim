@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kombinatorika va Algoritmlar — To'liq Interaktiv Konspekt</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">📘 Diskret Matematika</div>
+      <div class="brand-sub">Rustamjonov Saidazim • 1–11 Ma'ruzalar</div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Mavzu yoki formula qidirish..." />
+    </div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#mavzu-1"><span class="nav-num">1</span> To'plamlar va amallar</a></li>
+      <li class="nav-item"><a href="#mavzu-2"><span class="nav-num">2</span> Kombinatorika qoidalari</a></li>
+      <li class="nav-item"><a href="#mavzu-3"><span class="nav-num">3</span> Takrorlanmas kombinatorika</a></li>
+      <li class="nav-item"><a href="#mavzu-4"><span class="nav-num">4</span> Takroriy kombinatorika</a></li>
+      <li class="nav-item"><a href="#mavzu-5"><span class="nav-num">5</span> Paskal, Nyuton, Fibonachchi</a></li>
+      <li class="nav-item"><a href="#mavzu-6"><span class="nav-num">6</span> Backtracking va DFS</a></li>
+      <li class="nav-item"><a href="#mavzu-7"><span class="nav-num">7</span> Hosil qiluvchi funksiyalar</a></li>
+      <li class="nav-item"><a href="#mavzu-8"><span class="nav-num">8</span> Graflar nazariyasiga kirish</a></li>
+      <li class="nav-item"><a href="#mavzu-9"><span class="nav-num">9</span> Graf ma'lumot tuzilmalari</a></li>
+      <li class="nav-item"><a href="#mavzu-10"><span class="nav-num">10</span> Graf amallari, Eyler, Gamilton</a></li>
+      <li class="nav-item"><a href="#mavzu-11"><span class="nav-num">11</span> Daraxtlar va Ostov daraxti</a></li>
+      <li class="nav-item"><a href="#interactive-tools"><span class="nav-num">⚡</span> Kalkulyator va Testlar</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>O'zlashtirish: <strong id="progressText">0 / 11 mavzu (0%)</strong></div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuToggle">☰ Mavzular</button>
+      <div class="topbar-actions">
+        <button class="btn" onclick="window.print()">🖨️ Chop etish / PDF</button>
+        <button class="btn" id="themeToggle">☀️ Kunduzgi rejim</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <h1>Kombinatorika va Algoritmlar — To'liq Konspekt</h1>
+        <p><strong>Talaba: Rustamjonov Saidazim</strong> • Tashkent International University • O'qituvchi: Axmedov Dilshod Mashrabovich (2026). Barcha 11 ta ma'ruza va amaliyot mashg'ulotlari bo'yicha nazariya, formulalar, Python kodlar, IT tatbiqlar va interaktiv mashqlar.</p>
+        <div class="hero-badges">
+          <span class="badge">👤 Rustamjonov Saidazim</span>
+          <span class="badge">11 ta Ma'ruza</span>
+          <span class="badge">KaTeX Formulalar</span>
+          <span class="badge">Python &amp; SymPy &amp; NetworkX</span>
+          <span class="badge">Interaktiv Kalkulyator</span>
+          <span class="badge">O'z-o'zini tekshirish testi</span>
+        </div>
+      </section>
+
+      <!-- 1-MAVZU -->
+      <section class="topic-section" id="mavzu-1">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">1-Mavzu</span>
+            <h2>To'plamlar va ular ustida amallar</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-1">Belgilash</button>
+        </div>
+        <p><strong>To'plam</strong> — ma'lum bir umumiy belgisiga ko'ra birlashtirilgan obyektlar (elementlar) yig'indisi. Katta lotin harflari ($A, B, C$) bilan belgilanadi, elementlari esa jingalak qavs ichida yoziladi: $A = \{1, 2, 3\}$. Hech qanday elementi bo'lmagan to'plam <strong>bo'sh to'plam</strong> ($\emptyset$) deyiladi.</p>
+        <h3>Asosiy amallar</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Amal</th><th>Belgisi</th><th>Ta'rifi</th><th>Misol ($A=\{1,2,3\}, B=\{3,4,5\}$)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Birlashma</strong></td><td>$A \cup B$</td><td>$\{x \mid x \in A \text{ yoki } x \in B\}$</td><td>$\{1, 2, 3, 4, 5\}$</td></tr>
+              <tr><td><strong>Kesishma</strong></td><td>$A \cap B$</td><td>$\{x \mid x \in A \text{ va } x \in B\}$</td><td>$\{3\}$</td></tr>
+              <tr><td><strong>Ayirma</strong></td><td>$A \setminus B$</td><td>$\{x \mid x \in A \text{ va } x \notin B\}$</td><td>$\{1, 2\}$</td></tr>
+              <tr><td><strong>Simmetrik ayirma</strong></td><td>$A \triangle B$</td><td>$(A \setminus B) \cup (B \setminus A)$</td><td>$\{1, 2, 4, 5\}$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Algebraik qonuniyatlar</h3>
+        <ul>
+          <li><strong>Kommutativlik:</strong> $A \cup B = B \cup A$, $A \cap B = B \cap A$</li>
+          <li><strong>Assotsiativlik:</strong> $(A \cup B) \cup C = A \cup (B \cup C)$, $(A \cap B) \cap C = A \cap (B \cap C)$</li>
+          <li><strong>Distributivlik:</strong> $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ va $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$</li>
+          <li><strong>Idempotentlik va $\emptyset$:</strong> $A \cup A = A$, $A \cap A = A$, $A \cup \emptyset = A$, $A \cap \emptyset = \emptyset$</li>
+          <li><strong>Venn diagrammasi (2 to'plam):</strong> $|A \cup B| = |A| + |B| - |A \cap B|$</li>
+        </ul>
+        <div class="it-box">
+          <strong>IT tatbiqlari:</strong> SQL so'rovlarda <code>AND</code> operatori kesishmaga ($\cap$), <code>JOIN</code> esa Dekart ko'paytmaga mos keladi. Onlayn do'kon filtrlari ($A \cap B \cap C$), maqsadli reklama (Targeted Ads) va Google Maps graflari ($G=(V,E)$) to'plamlar ustiga quriladi.
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn">Nusxa olish</button>
+          <pre>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A | B)  # Birlashma: {1, 2, 3, 4, 5}
+print(A &amp; B)  # Kesishma: {3}
+print(A - B)  # Ayirma: {1, 2}
+print(A ^ B)  # Simmetrik ayirma: {1, 2, 4, 5}</pre>
+        </div>
+      </section>
+
+      <!-- 2-MAVZU -->
+      <section class="topic-section" id="mavzu-2">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">2-Ma'ruza</span>
+            <h2>Kombinatorika haqida umumiy tushuncha</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-2">Belgilash</button>
+        </div>
+        <p><strong>Kombinatorika</strong> (lot. <em>combinare</em> — birlashtirish) — obyektlarni ma'lum qoidalar asosida tanlash va joylashtirish usullari sonini sanamasdan hisoblaydigan bo'lim.</p>
+        <div class="formula-box">
+          <p><strong>1. Qo'shish qonuni ("YOKI"):</strong> $A$ obyektni $m$ xil, $B$ ni $n$ xil usulda tanlash mumkin bo'lsa (o'zaro mustaqil): $$m + n$$</p>
+          <p><strong>2. Ko'paytirish qonuni ("VA"):</strong> $A$ obyektni $m$ xil, har biridan keyin $B$ ni $n$ xil usulda tanlash mumkin bo'lsa: $$m \cdot n$$</p>
+          <p><strong>3. Dekart ko'paytma:</strong> $A \times B = \{(a,b) \mid a \in A, b \in B\} \implies |A \times B| = |A| \cdot |B|, \quad |A^k| = |A|^k$</p>
+        </div>
+        <div class="it-box">
+          <strong>IT tatbiqlari:</strong> 2FA tizimida Brute-force ($10\,000 \times 10\,000 = 10^8$ urinish), 4 xonali PIN (1-raqam $0$ emas: $9 \cdot 10^3 = 9\,000$), QA test stsenariylari (Qurilmalar $\times$ Brauzerlar), marshrutizator yo'llari.
+        </div>
+      </section>
+
+      <!-- 3-MAVZU -->
+      <section class="topic-section" id="mavzu-3">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">3-Ma'ruza</span>
+            <h2>Kombinatorika elementlari (Takrorlanmas)</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-3">Belgilash</button>
+        </div>
+        <p><strong>Faktorial ($n!$):</strong> $1$ dan $n$ gacha natural sonlar ko'paytmasi: $n! = 1 \cdot 2 \cdots n$, va $0! = 1$. Dasturlashda $O(n!)$ juda og'ir murakkablik hisoblanadi ($15! > 1.3 \times 10^{12}$).</p>
+        <div class="formula-box">
+          <p><strong>1. O'rin almashtirish (Permutatsiya — $P_n$):</strong> Barcha $n$ ta element qatnashadi, tartib muhim: $$P_n = n!$$</p>
+          <p><strong>2. O'rinlashtirish (Arrangement — $A_n^k$):</strong> $n$ tadan $k$ tasi tanlanadi, <strong>tartib muhim</strong>: $$A_n^k = \frac{n!}{(n - k)!}$$</p>
+          <p><strong>3. Guruhlash (Kombinatsiya — $C_n^k$):</strong> $n$ tadan $k$ tasi tanlanadi, <strong>tartib muhim emas</strong>: $$C_n^k = \frac{A_n^k}{k!} = \frac{n!}{k!(n - k)!}$$</p>
+        </div>
+        <div class="callout">
+          <strong>Farqlash oltin savoli:</strong> <em>"Tanlanganlarning o'rni almashsa, ma'no o'zgaradimi?"</em><br/>
+          Ha (1–3-o'rin, lavozim, PIN-kod) $\implies A_n^k$. Yo'q (teng huquqli jamoa, backup serverlar juftligi) $\implies C_n^k$.
+        </div>
+      </section>
+
+      <!-- 4-MAVZU -->
+      <section class="topic-section" id="mavzu-4">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">4-Ma'ruza</span>
+            <h2>Takroriy kombinatsiyalar</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-4">Belgilash</button>
+        </div>
+        <div class="formula-box">
+          <p><strong>1. Takroriy o'rinlashtirish:</strong> $\bar{A}_n^k = n^k$ &nbsp;(Masalan, 3 xonali Hex parol: $16^3 = 4\,096$)</p>
+          <p><strong>2. Takroriy o'rin almashtirish:</strong> $$\bar{P}_n(n_1, n_2, \dots, n_m) = \frac{n!}{n_1! \cdot n_2! \cdots n_m!}$$ (Masalan, <code>SUCCESS</code> anagrammalari: $\frac{7!}{3!2!1!1!} = 420$)</p>
+          <p><strong>3. Takroriy guruhlash ("Shar va to'siqlar" / Stars &amp; Bars):</strong> $$\bar{C}_n^k = C_{n+k-1}^k = C_{n+k-1}^{n-1} = \frac{(n+k-1)!}{k!(n-1)!}$$ (Masalan, 5 ta bir xil litsenziyani 3 ta server turiga bo'lish: $C_{3+5-1}^5 = C_7^5 = 21$)</p>
+        </div>
+        <h3>Yakuniy qiyosiy jadval (Cheat Sheet)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Jarayon</th><th>Takrorlanmas (3-Ma'ruza)</th><th>Takroriy (4-Ma'ruza)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Qism tanlanadi, <strong>Tartib MUHIM</strong></td><td>$A_n^k = \frac{n!}{(n-k)!}$</td><td>$\bar{A}_n^k = n^k$</td></tr>
+              <tr><td>Barchasi qatnashadi, <strong>Tartib MUHIM</strong></td><td>$P_n = n!$</td><td>$\bar{P}_n = \frac{n!}{n_1!n_2!\cdots}$</td></tr>
+              <tr><td>Qism tanlanadi, <strong>Tartib MUHIM EMAS</strong></td><td>$C_n^k = \frac{n!}{k!(n-k)!}$</td><td>$\bar{C}_n^k = C_{n+k-1}^k$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5-MAVZU -->
+      <section class="topic-section" id="mavzu-5">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">5-Ma'ruza</span>
+            <h2>Paskal uchburchagi, Nyuton binomi va Fibonachchi</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-5">Belgilash</button>
+        </div>
+        <h3>Paskal uchburchagi va Binomial koeffitsiyent xossalari</h3>
+        <p>Faktorialsiz faqat qo'shish orqali $C_n^k$ ni hisoblash (<em>Faktorial Overflow</em> dan qochish):</p>
+        <div class="formula-box">
+          <ul>
+            <li><strong>Paskal qoidasi:</strong> $C_n^k = C_{n-1}^{k-1} + C_{n-1}^k$</li>
+            <li><strong>Simmetriya:</strong> $C_n^k = C_n^{n-k}$</li>
+            <li><strong>Qator yig'indisi:</strong> $\sum_{k=0}^n C_n^k = 2^n$</li>
+          </ul>
+        </div>
+        <h3>Nyuton binomi va Fibonachchi</h3>
+        <div class="formula-box">
+          $$(a + b)^n = \sum_{k=0}^n C_n^k a^{n-k} b^k \quad (\text{jami } n+1 \text{ ta had})$$
+          $$F_n = F_{n-1} + F_{n-2} \quad (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \dots)$$
+        </div>
+        <div class="it-box">
+          <strong>Misollar:</strong> 1) 6 ta moduldan 4 tasi to'g'ri ($T$) va 2 tasi xato ($X$) ishlashi: $(T+X)^6$ da $C_6^4 = 15$ xil stsenariy. 2) $(0,0)$ dan $(4,3)$ gacha faqat o'ngga va tepaga yurish yo'llari: $C_{4+3}^3 = C_7^3 = 35$. 3) 10-qavatga 1 yoki 2 qadamdan chiqish — Fibonachchi qatori ($F_{10}$).
+        </div>
+      </section>
+
+      <!-- 6-MAVZU -->
+      <section class="topic-section" id="mavzu-6">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">6-Ma'ruza</span>
+            <h2>Kombinatorik algoritmlar (Backtracking va DFS)</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-6">Belgilash</button>
+        </div>
+        <p>Formulalar faqat sonini beradi; barcha variantlarning o'zini generatsiya qilish uchun <strong>DFS</strong> va <strong>Backtracking</strong> (orqaga qaytish) ishlatiladi.</p>
+        <ul>
+          <li><strong>$A_n^k$ va $\bar{A}_n^k$:</strong> <code>used</code> massivi orqali nazorat qilinadi ($A_n^k$ da <code>used[i]</code> tekshiriladi, $\bar{A}_n^k$ da yo'q).</li>
+          <li><strong>$\bar{P}_n$ (Anagramma):</strong> <code>Counter</code> (chastota xaritasi) orqali harf zaxirasi tugaguncha tanlanadi.</li>
+          <li><strong>$C_n^k$ va $\bar{C}_n^k$:</strong> <code>start</code> indeksi uzatiladi: $C_n^k$ da <code>next_start = i + 1</code>, $\bar{C}_n^k$ da esa <code>next_start = i</code>.</li>
+        </ul>
+        <div class="code-wrap">
+          <button class="copy-btn">Nusxa olish</button>
+          <pre>def combine(elements, k, start, path, with_repetition=False):
+    if len(path) == k:
+        print(path)
+        return
+    for i in range(start, len(elements)):
+        path.append(elements[i])
+        next_start = i if with_repetition else i + 1
+        combine(elements, k, next_start, path, with_repetition)
+        path.pop()  # Backtrack</pre>
+        </div>
+        <div class="callout">
+          <strong>Murakkablik (Big-O):</strong> $P_n \to O(n!)$ ($N > 15$ da server qotadi!); $A_n^k \to O(\frac{n!}{(n-k)!})$ yoki $O(n^k)$; $C_n^k \to O(C_n^k)$. Qo'shimcha xotira: $O(n)$ yoki $O(k)$ call-stack.
+        </div>
+      </section>
+
+      <!-- 7-MAVZU -->
+      <section class="topic-section" id="mavzu-7">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">7-Ma'ruza</span>
+            <h2>Hosil qiluvchi funksiyalar va ularning tatbiqi</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-7">Belgilash</button>
+        </div>
+        <p>$a_0, a_1, a_2, \dots$ ketma-ketlikni ko'phadga joylash usuli ($x$ — indeks ilgichi):</p>
+        <div class="formula-box">
+          $$G(x) = \sum_{n=0}^{\infty} a_n x^n = a_0 + a_1 x + a_2 x^2 + \dots$$
+          $$\frac{1}{1-x} = 1 + x + x^2 + x^3 + \dots, \qquad (1+x)^n = \sum_{k=0}^n C_n^k x^k$$
+        </div>
+        <h3>IT tatbiqlari va Binet formulasi</h3>
+        <ul>
+          <li><strong>3 ta zar (yig'indi 10):</strong> $(x + x^2 + \dots + x^6)^3$ yoyilmasida $x^{10}$ koeffitsiyenti $= 27$.</li>
+          <li><strong>Coin Change (1, 2, 5 tangalar):</strong> $G(x) = \frac{1}{(1-x)(1-x^2)(1-x^5)}$ dagi $x^{100}$ koeffitsiyenti.</li>
+          <li><strong>Fibonachchi hosil qiluvchi funksiyasi:</strong> $F(x) = \frac{x}{1-x-x^2}$, bundan $O(1)$ vaqtda hisoblovchi <strong>Binet formulasi</strong> chiqadi:</li>
+        </ul>
+        <div class="formula-box">
+          $$F_n = \frac{1}{\sqrt{5}}\left[\left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n\right]$$
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn">Nusxa olish</button>
+          <pre>from sympy import symbols, expand
+x = symbols('x')
+zar = x + x**2 + x**3 + x**4 + x**5 + x**6
+uchta_zar = expand(zar**3)
+print("Usullar soni:", uchta_zar.coeff(x**10))  # 27</pre>
+        </div>
+      </section>
+
+      <!-- 8-MAVZU -->
+      <section class="topic-section" id="mavzu-8">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">8-Ma'ruza</span>
+            <h2>Graflar nazariyasiga kirish</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-8">Belgilash</button>
+        </div>
+        <p>1736-yilda Leonhard Eyler "Kyonigsbergning 7 ko'prigi" muammosini hal qilib, graflar nazariyasiga asos solgan. Graf $G = (V, E)$ tugunlar ($V$) va qirralar ($E$) to'plamidan iborat.</p>
+        <div class="formula-box">
+          <p><strong>Qo'l berib ko'rishish lemmasi:</strong> $$\sum_{v \in V} \deg(v) = 2|E|$$ (Toq darajali tugunlar soni doimo <strong>juft</strong>; sirtmoq darajaga $+2$ qo'shadi).</p>
+          <p><strong>Digraflar:</strong> $\sum \deg^-(v) = \sum \deg^+(v) = |E|$</p>
+          <p><strong>Maxsus graflar:</strong> To'liq graf $K_n$ da $|E| = \frac{n(n-1)}{2}$; Ikki bo'lakli $K_{m,n}$ da toq sikllar bo'lmaydi; Daraxtda $|E| = |V| - 1$.</p>
+        </div>
+        <h3>Qidiruv algoritmlari (8-Amaliyot)</h3>
+        <ul>
+          <li><strong>DFS (Chuqurlikka qidirish):</strong> <code>Stack</code> (LIFO) / rekursiya, <code>visited</code> bilan sikldan saqlanadi. Vaqt: $O(V+E)$.</li>
+          <li><strong>BFS (Kenglikka qidirish):</strong> <code>Queue</code> (FIFO), qatlam-baqatlam yuradi. <strong>Tarozisiz graflarda eng qisqa yo'lni</strong> kafolatlaydi. Vaqt: $O(V+E)$.</li>
+          <li><strong>Tarozili graflar:</strong> Eng qisqa yo'l uchun <strong>Dijkstra</strong> yoki <strong>$A^*$</strong> algoritmi qo'llanadi.</li>
+        </ul>
+      </section>
+
+      <!-- 9-MAVZU -->
+      <section class="topic-section" id="mavzu-9">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">9-Ma'ruza</span>
+            <h2>Graflar uchun ma'lumotlar tuzilmalari</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-9">Belgilash</button>
+        </div>
+        <ul>
+          <li><strong>Geometrik tasvir va Izomorfizm ($G_1 \cong G_2$):</strong> Shakli har xil bo'lsa ham topologiyasi bir xil graflar. Planar graflar uchun <strong>Eyler formulasi:</strong> $|V| - |E| + |F| = 2$.</li>
+          <li><strong>Ko'phadlar:</strong> Xarakteristik ko'phad $P_G(\lambda) = \det(\lambda I - A)$; Xromatik ko'phad $P_G(k)$ ($k$ xil rangda qo'shni tugunlarni bir xil bo'yamasdan bo'yash usullari soni).</li>
+          <li><strong>Nested Map (<code>dict of dict</code>):</strong> <code>adj[u][v] = w</code> — siyrak graflarda $O(V+E)$ xotira va $O(1)$ qidiruv.</li>
+          <li><strong>Qo'shnilik matritsasi ($A$):</strong> $|V| \times |V|$, simmetrik ($A = A^T$). <strong>$A^k$ ning $(i,j)$ elementi</strong> $i$ dan $j$ ga uzunligi $k$ bo'lgan marshrutlar sonini beradi; $\text{Tr}(A^2) = 2|E|$.</li>
+          <li><strong>Insidentlik matritsasi ($B$):</strong> $|V| \times |E|$. Yo'naltirilmaganda ustun yig'indisi $= 2$, yo'naltirilganda $(-1, +1, 0)$ ustun yig'indisi $= 0$. <strong>Laplas matritsasi:</strong> $L = B_{\text{dir}} B_{\text{dir}}^T = D - A$.</li>
+        </ul>
+      </section>
+
+      <!-- 10-MAVZU -->
+      <section class="topic-section" id="mavzu-10">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">10-Ma'ruza</span>
+            <h2>Graflar ustida amallar. Eyler, Gamilton va Planar graflar</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-10">Belgilash</button>
+        </div>
+        <h3>Graflar ustida amallar</h3>
+        <ul>
+          <li><strong>Birlashma ($G_1 \cup G_2$):</strong> $(V_1 \cup V_2, E_1 \cup E_2)$. <strong>Kesishma ($G_1 \cap G_2$):</strong> $(V_1 \cap V_2, E_1 \cap E_2)$.</li>
+          <li><strong>To'ldiruvchi ($\bar{G}$):</strong> $|E(G)| + |E(\bar{G})| = \frac{n(n-1)}{2}$.</li>
+          <li><strong>Biriktirish ($G_1 + G_2$):</strong> $|E| = |E_1| + |E_2| + |V_1||V_2|$. G'ildirak: $W_n = C_n + K_1$.</li>
+          <li><strong>Dekart ko'paytma ($G_1 \square G_2$):</strong> $|V| = |V_1||V_2|$, $|E| = |V_1||E_2| + |V_2||E_1|$ (Grid va Giperkub).</li>
+        </ul>
+        <h3>Eyler, Gamilton va Planarlik mezonlari</h3>
+        <div class="formula-box">
+          <ul>
+            <li><strong>Eyler grafi (barcha QIRRALARDAN 1 marta):</strong> Sikl $\iff$ barcha $\deg(v)$ juft; Ochiq zanjir $\iff$ aynan $2$ ta toq tugun. ($O(V)$).</li>
+            <li><strong>Gamilton grafi (barcha TUGUNLARDAN 1 marta, TSP — NP-to'liq):</strong><br/>
+              <em>Dirak ($n \ge 3$):</em> $\forall v, \deg(v) \ge \frac{n}{2}$. &nbsp; <em>Ore ($n \ge 3$):</em> $(u,v) \notin E \implies \deg(u)+\deg(v) \ge n$.</li>
+            <li><strong>Planarlik (Kuratovskiy teoremasi):</strong> Grafda $K_5$ yoki $K_{3,3}$ ga gomeomorf qism-graf bo'lmasligi shart. Chegaralar: $|E| \le 3|V|-6$ (umumiy), $|E| \le 2|V|-4$ (uchburchaksiz).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 11-MAVZU -->
+      <section class="topic-section" id="mavzu-11">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">11-Ma'ruza</span>
+            <h2>Daraxtlar, xossalari va Ostov daraxti (MST)</h2>
+          </div>
+          <button class="done-toggle" data-topic="mavzu-11">Belgilash</button>
+        </div>
+        <h3>Bog'lamlilik va Metrika</h3>
+        <ul>
+          <li><strong>Ko'prik (Bridge):</strong> $c(G-e) > c(G)$; <strong>Artikulyatsiya nuqtasi:</strong> $c(G-v) > c(G)$.</li>
+          <li><strong>Uitni tengsizligi:</strong> $\kappa(G) \le \lambda(G) \le \delta(G)$.</li>
+          <li><strong>Metrika:</strong> Eksentritet $e(v) = \max_u d(v,u)$, Radius $\text{rad}(G) = \min e(v)$, Diametr $\text{diam}(G) = \max e(v)$, Markaz $C(G) = \{v \mid e(v) = \text{rad}(G)\}$.</li>
+        </ul>
+        <h3>Daraxtlar va Teoremalar</h3>
+        <div class="formula-box">
+          <ul>
+            <li><strong>Daraxt:</strong> Siklsiz bog'lamli graf, $|E| = |V| - 1$ (o'rmonda $|E| = |V| - c$). $n \ge 2$ da kamida $2$ ta barg ($\deg=1$) bor.</li>
+            <li><strong>Binar daraxt:</strong> $k$-bosqichda max $2^k$, balandlik $h$ da max $2^{h+1}-1$ tugun; to'liq binar daraxtda $L = I + 1$.</li>
+            <li><strong>Jordan teoremasi:</strong> Daraxt markazi 1 ta yoki o'zaro qo'shni 2 ta tugundan iborat.</li>
+            <li><strong>Keli formulasi:</strong> $T_n = n^{n-2}$ (Prifer kodi uzunligi $n-2$).</li>
+          </ul>
+        </div>
+        <h3>Ostov daraxti va MST (Kruskal &amp; Prim)</h3>
+        <ul>
+          <li><strong>Siklomatik son (xordalar):</strong> $\nu(G) = |E| - |V| + 1$.</li>
+          <li><strong>Kirxgof matritsaviy teoremasi:</strong> Laplas matritsasi $L = D - A$ ning $(n-1)\times(n-1)$ minori determinanti $=$ ostov daraxtlar soni.</li>
+          <li><strong>Kruskal algoritmi:</strong> Qirralarni saralab, DSU (Union-Find) bilan siklsiz qo'shadi. Vaqt: $O(E \log E)$ (siyrak graflarda).</li>
+          <li><strong>Prim algoritmi:</strong> Bitta tugundan Min-Heap orqali daraxtni o'stiradi. Vaqt: $O(E \log V)$ (zich graflarda).</li>
+          <li><strong>IT tatbiqi:</strong> Ethernet tarmoqlarida <strong>STP (IEEE 802.1D)</strong> Broadcast Storm'ning oldini oladi.</li>
+        </ul>
+      </section>
+
+      <!-- INTERAKTIV VOSITALAR VA TEST -->
+      <section class="topic-section" id="interactive-tools">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag">Amaliyot</span>
+            <h2>Interaktiv Kalkulyatorlar va Tezkor Test</h2>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <div class="tool-card">
+            <h4>Kombinatorika Kalkulyatori</h4>
+            <div class="input-row">
+              <label>n (jami): <input type="number" id="calcN" value="10" min="0" max="100" /></label>
+              <label>k (tanlov): <input type="number" id="calcK" value="3" min="0" max="100" /></label>
+            </div>
+            <button class="btn btn-primary" id="calcComboBtn">Hisoblash</button>
+            <div class="calc-result" id="calcComboOut"></div>
+          </div>
+
+          <div class="tool-card">
+            <h4>Paskal Uchburchagi Generatori</h4>
+            <div class="input-row">
+              <label>Qatorlar soni (1–10): <input type="number" id="pascalRows" value="6" min="1" max="10" /></label>
+            </div>
+            <button class="btn btn-primary" id="genPascalBtn">Yaratish</button>
+            <div class="calc-result" id="pascalOut"></div>
+          </div>
+        </div>
+
+        <h3>O'z-o'zini tekshirish testi</h3>
+        <div class="quiz-item">
+          <div class="quiz-q">1. 10 ta dasturchidan 3 kishilik teng huquqli jamoa tuzish usullari soni qaysi formula bilan topiladi?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false">$A_{10}^3 = 720$</button>
+            <button class="quiz-opt" data-correct="true">$C_{10}^3 = 120$</button>
+            <button class="quiz-opt" data-correct="false">$10^3 = 1000$</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <div class="quiz-q">2. Bog'lamli grafda Eyler sikli mavjud bo'lishi uchun zarur va yetarli shart nima?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="true">Barcha tugunlar darajasi juft bo'lishi</button>
+            <button class="quiz-opt" data-correct="false">Aynan 2 ta toq darajali tugun bo'lishi</button>
+            <button class="quiz-opt" data-correct="false">Grafda sikl bo'lmasligi</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <div class="quiz-q">3. $n = 5$ ta raqamlangan tugun ustida nechta turli ostov daraxt qurish mumkin (Keli formulasi)?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false">$5! = 120$</button>
+            <button class="quiz-opt" data-correct="true">$5^{5-2} = 125$</button>
+            <button class="quiz-opt" data-correct="false">$2^5 = 32$</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <div class="quiz-q">4. Tarozisiz grafda eng qisqa yo'lni topishni qaysi algoritm kafolatlaydi?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false">DFS (Stack)</button>
+            <button class="quiz-opt" data-correct="true">BFS (Queue)</button>
+            <button class="quiz-opt" data-correct="false">Kruskal (DSU)</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
