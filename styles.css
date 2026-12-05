@@ -296,6 +296,8 @@ body {
   margin-bottom: 28px;
   box-shadow: var(--shadow);
   scroll-margin-top: 76px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .topic-header {
@@ -350,8 +352,13 @@ body {
   color: var(--accent);
 }
 
-.topic-section p {
-  margin-bottom: 10px;
+.topic-section p,
+.topic-section li {
+  overflow-wrap: anywhere;
+}
+
+.katex {
+  max-width: 100%;
 }
 
 .topic-section ul, .topic-section ol {
